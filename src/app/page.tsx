@@ -3,6 +3,29 @@
 import { useMemo, useRef, useState } from "react";
 
 type Row = Record<string, string>;
+type BillingState = "cancel" | "error" | "setup" | "success";
+
+const BILLING_MESSAGES: Record<BillingState, { title: string; body: string; tone?: "warn" | "ok" }> = {
+  cancel: {
+    title: "Checkout canceled",
+    body: "No charge was created. The reconciliation tool is still here when you want to subscribe.",
+  },
+  error: {
+    title: "Checkout did not start",
+    body: "Stripe returned an error before the subscription page loaded. Try again in a minute.",
+    tone: "warn",
+  },
+  setup: {
+    title: "Checkout is not configured yet",
+    body: "The paid subscription path is live in the app, but the Stripe production keys still need to be attached.",
+    tone: "warn",
+  },
+  success: {
+    title: "Subscription started",
+    body: "Your Stripe checkout completed. Keep this tab open if you want to run a reconciliation right away.",
+    tone: "ok",
+  },
+};
 
 function parseCsv(input: string) {
   const rows: string[][] = [];
@@ -58,6 +81,13 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [fileName, setFileName] = useState("");
+  const [billingState] = useState<BillingState | null>(() => {
+    if (typeof window === "undefined") return null;
+    const nextState = new URLSearchParams(window.location.search).get("billing") as BillingState | null;
+    return nextState && nextState in BILLING_MESSAGES ? nextState : null;
+  });
+
+  const billingMessage = billingState ? BILLING_MESSAGES[billingState] : null;
 
   const report = useMemo(() => {
     const normalized = rows.map((row) => {
@@ -110,11 +140,32 @@ export default function Home() {
       </header>
 
       <section className="workspace">
+        {billingMessage && (
+          <div className={billingMessage.tone === "ok" ? "flash flash-ok" : "flash"}>
+            <strong>{billingMessage.title}</strong>
+            <span>{billingMessage.body}</span>
+          </div>
+        )}
+
         <div className="intro">
           <p className="eyebrow">Stripe payout reconciliation</p>
           <h1>Close the books without rebuilding the same spreadsheet.</h1>
-          <p>Drop in a Stripe balance or payout export. Payout Ledger separates gross volume, fees, refunds, and exceptions in seconds.</p>
+          <div className="offer-card">
+            <p className="step">Subscription</p>
+            <div className="offer-header">
+              <h2>$19<span>/month</span></h2>
+              <p>For small SaaS operators who need a cleaner close process than another Stripe export worksheet.</p>
+            </div>
+            <ul>
+              <li>Run a reconciliation from Stripe CSV exports in minutes.</li>
+              <li>Surface missing references and payout exceptions before month-end close.</li>
+              <li>Keep checkout in Stripe and cancel anytime.</li>
+            </ul>
+            <a className="primary cta-link" href="/api/checkout">Start monthly subscription</a>
+          </div>
         </div>
+
+        <p className="intro-copy">Drop in a Stripe balance or payout export. Payout Ledger separates gross volume, fees, refunds, and exceptions in seconds.</p>
 
         <div className="tool-grid">
           <section className="upload-panel">
