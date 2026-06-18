@@ -5,6 +5,13 @@ import { useMemo, useRef, useState } from "react";
 type Row = Record<string, string>;
 type BillingState = "cancel" | "error" | "expired" | "setup" | "success";
 
+const SAMPLE_CSV = `type,amount,fee,net,currency,source_id
+charge,1200,35,1165,USD,ch_001
+charge,850,25,825,USD,ch_002
+refund,-150,0,-150,USD,re_003
+adjustment,75,0,75,USD,
+charge,430,14,416,USD,ch_004`;
+
 const BILLING_MESSAGES: Record<BillingState, { title: string; body: string; tone?: "warn" | "ok" }> = {
   cancel: {
     title: "Checkout canceled",
@@ -86,6 +93,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
   const inputRef = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [fileName, setFileName] = useState("");
+  const [isSample, setIsSample] = useState(false);
   const [billingState] = useState<BillingState | null>(() => {
     if (typeof window === "undefined") return null;
     const nextState = new URLSearchParams(window.location.search).get("billing") as BillingState | null;
@@ -122,6 +130,13 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
     if (!file) return;
     setRows(parseCsv(await file.text()));
     setFileName(file.name);
+    setIsSample(false);
+  }
+
+  function loadSample() {
+    setRows(parseCsv(SAMPLE_CSV));
+    setFileName("sample-stripe-payout.csv");
+    setIsSample(true);
   }
 
   function exportReport() {
@@ -169,9 +184,12 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             {hasAccess ? (
               <a className="primary cta-link" href="/api/portal">Manage subscription</a>
             ) : (
-              <form action="/api/checkout" method="post">
-                <button className="primary cta-link" type="submit">Start monthly subscription</button>
-              </form>
+              <div className="offer-actions">
+                <form action="/api/checkout" method="post">
+                  <button className="primary cta-link" type="submit">Start monthly subscription</button>
+                </form>
+                <button className="secondary cta-link" type="button" onClick={loadSample}>Preview sample output</button>
+              </div>
             )}
           </div>
         </div>
@@ -199,15 +217,18 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             <div>
               <p className="step">01 / Import</p>
               <h2>{fileName || "Choose a Stripe CSV"}</h2>
-              <p>Your file stays in this browser. Nothing is uploaded or stored.</p>
+              <p>{isSample ? "Previewing the built-in example. Subscribe to run the same workflow on your own Stripe export." : "Your file stays in this browser. Nothing is uploaded or stored."}</p>
             </div>
             <input ref={inputRef} type="file" accept=".csv,text/csv" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
             {hasAccess ? (
               <button className="primary" onClick={() => inputRef.current?.click()}>Select CSV</button>
             ) : (
-              <form action="/api/checkout" method="post">
-                <button className="primary" type="submit">Subscribe to unlock</button>
-              </form>
+              <div className="panel-actions">
+                <form action="/api/checkout" method="post">
+                  <button className="primary" type="submit">Subscribe to unlock</button>
+                </form>
+                <button className="secondary" type="button" onClick={loadSample}>Load sample payout</button>
+              </div>
             )}
             <div className="accepted">Balance history · Payout reconciliation · Itemized fees</div>
           </section>
@@ -217,6 +238,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
               <div><p className="step">02 / Reconcile</p><h2>{rows.length ? `${rows.length} transactions` : "Waiting for data"}</h2></div>
               {rows.length > 0 && <button className="secondary" onClick={exportReport}>Export CSV</button>}
             </div>
+            {isSample && <p className="sample-note">This preview shows the exact reconciliation layout buyers get after checkout, including an exception that still needs review.</p>}
             <div className="metrics">
               <Metric label="Gross volume" value={money(report.gross, report.currency)} />
               <Metric label="Stripe fees" value={money(report.fees, report.currency)} />
@@ -239,6 +261,17 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             <div className="table-wrap"><table><thead><tr><th>Type</th><th>Gross</th><th>Fee</th><th>Net</th><th>Issue</th></tr></thead><tbody>
               {report.review.slice(0, 50).map((item, index) => <tr key={index}><td>{item.type}</td><td>{money(item.amount, item.currency)}</td><td>{money(item.fee, item.currency)}</td><td>{money(item.net, item.currency)}</td><td><span className="flag">Missing reference</span></td></tr>)}
             </tbody></table></div>
+          )}
+          {isSample && !hasAccess && (
+            <div className="sample-cta">
+              <div>
+                <strong>Use your own Stripe export next.</strong>
+                <span>Keep the sample if you want, or start the subscription when you are ready to reconcile a live close.</span>
+              </div>
+              <form action="/api/checkout" method="post">
+                <button className="primary" type="submit">Start monthly subscription</button>
+              </form>
+            </div>
           )}
         </section>
       </section>

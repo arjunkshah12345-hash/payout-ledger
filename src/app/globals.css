@@ -25,6 +25,7 @@ a { color:inherit; text-decoration:none; }
 .guide-banner a { font-weight:700; }
 .guide-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:14px; }
 .offer-card { padding:24px; display:grid; gap:18px; border:1px solid var(--line); background:#fff; }
+.offer-actions,.panel-actions { display:grid; gap:12px; }
 .offer-header { display:grid; gap:8px; }
 .offer-header h2 { display:flex; align-items:flex-end; gap:6px; font-size:48px; }
 .offer-header h2 span { color:var(--muted); font-size:18px; font-weight:500; }
@@ -43,6 +44,7 @@ h2 { margin:0; font-size:22px; }
 .accepted { color:var(--muted); font-size:11px; text-align:center; }
 .summary-panel { padding:30px; }
 .panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; }
+.sample-note { margin:18px 0 0; color:var(--muted); line-height:1.6; max-width:560px; }
 .secondary { padding:10px 14px; border:1px solid var(--ink); background:transparent; color:var(--ink); }
 .metrics { display:grid; grid-template-columns:1fr 1fr; margin-top:50px; border-top:1px solid var(--line); border-left:1px solid var(--line); }
 .metric { min-height:95px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -54,6 +56,9 @@ h2 { margin:0; font-size:22px; }
 .empty { min-height:180px; margin-top:28px; border:1px dashed var(--line); display:grid; place-content:center; gap:8px; text-align:center; color:var(--muted); }
 .empty strong { color:var(--ink); font-size:18px; }
 .empty.success { background:#eff8f2; border-style:solid; }
+.sample-cta { margin-top:24px; padding:20px; display:grid; gap:16px; border:1px solid var(--line); background:#f8f8f3; }
+.sample-cta div { display:grid; gap:6px; }
+.sample-cta span { color:var(--muted); line-height:1.5; }
 .table-wrap { overflow:auto; margin-top:28px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th,td { padding:14px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
