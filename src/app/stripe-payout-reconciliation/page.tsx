@@ -159,7 +159,8 @@ export default function StripePayoutReconciliationPage() {
           <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link>, the{" "}
           <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>, or the{" "}
           <Link href="/freshbooks-stripe-payout-reconciliation">FreshBooks workflow</Link>, or the{" "}
-          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link>.
+          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link>, or the{" "}
+          <Link href="/zoho-books-stripe-payout-reconciliation">Zoho Books workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

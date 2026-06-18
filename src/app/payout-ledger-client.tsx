@@ -187,6 +187,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             <a href="/xero-stripe-payout-reconciliation">Fix the Xero tie-out</a>
             <a href="/freshbooks-stripe-payout-reconciliation">Fix the FreshBooks tie-out</a>
             <a href="/wave-stripe-payout-reconciliation">Fix the Wave tie-out</a>
+            <a href="/zoho-books-stripe-payout-reconciliation">Fix the Zoho Books tie-out</a>
           </div>
         </div>
 

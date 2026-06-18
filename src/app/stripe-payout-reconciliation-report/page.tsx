@@ -146,7 +146,8 @@ export default function StripePayoutReconciliationReportPage() {
           Teams usually compare this against a <Link href="/stripe-reconciliation-template">spreadsheet template</Link>{" "}
           or a more general <Link href="/stripe-payout-reconciliation">payout reconciliation workflow</Link>. If the
           accounting tie-out breaks downstream, review the{" "}
-          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link>.
+          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link> or the{" "}
+          <Link href="/zoho-books-stripe-payout-reconciliation">Zoho Books workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

@@ -123,6 +123,9 @@ export default function StripeReconciliationTemplatePage() {
           <Link className="seo-secondary" href="/wave-stripe-payout-reconciliation">
             See the Wave workflow
           </Link>
+          <Link className="seo-secondary" href="/zoho-books-stripe-payout-reconciliation">
+            See the Zoho Books workflow
+          </Link>
         </div>
         <ul className="seo-points">
           <li>Built for small SaaS finance operators working from Stripe exports.</li>
