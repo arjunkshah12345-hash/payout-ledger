@@ -126,6 +126,9 @@ export default function StripeReconciliationTemplatePage() {
           <Link className="seo-secondary" href="/zoho-books-stripe-payout-reconciliation">
             See the Zoho Books workflow
           </Link>
+          <Link className="seo-secondary" href="/netsuite-stripe-payout-reconciliation">
+            See the NetSuite workflow
+          </Link>
         </div>
         <ul className="seo-points">
           <li>Built for small SaaS finance operators working from Stripe exports.</li>

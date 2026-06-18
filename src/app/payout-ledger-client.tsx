@@ -189,6 +189,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             <a href="/wave-stripe-payout-reconciliation">Fix the Wave tie-out</a>
             <a href="/zoho-books-stripe-payout-reconciliation">Fix the Zoho Books tie-out</a>
             <a href="/sage-intacct-stripe-payout-reconciliation">Fix the Sage Intacct tie-out</a>
+            <a href="/netsuite-stripe-payout-reconciliation">Fix the NetSuite tie-out</a>
           </div>
         </div>
 
