@@ -111,6 +111,9 @@ export default function StripeReconciliationTemplatePage() {
           <Link className="seo-secondary" href="/stripe-payout-reconciliation">
             Read the payout reconciliation guide
           </Link>
+          <Link className="seo-secondary" href="/stripe-payout-reconciliation-report">
+            Review the report structure
+          </Link>
         </div>
         <ul className="seo-points">
           <li>Built for small SaaS finance operators working from Stripe exports.</li>

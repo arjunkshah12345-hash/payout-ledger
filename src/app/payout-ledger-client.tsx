@@ -182,6 +182,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
           <div className="guide-links">
             <a href="/stripe-payout-reconciliation">Read the payout reconciliation guide</a>
             <a href="/stripe-reconciliation-template">Compare against a spreadsheet template</a>
+            <a href="/stripe-payout-reconciliation-report">See the close report buyers expect</a>
           </div>
         </div>
 

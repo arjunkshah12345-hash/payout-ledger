@@ -153,8 +153,9 @@ export default function StripePayoutReconciliationPage() {
         <h2>Why teams replace the spreadsheet with Payout Ledger</h2>
         <p>
           If you are still deciding whether to keep the workbook, compare this workflow against a{" "}
-          <Link href="/stripe-reconciliation-template">Stripe reconciliation spreadsheet template</Link> before the
-          next close.
+          <Link href="/stripe-reconciliation-template">Stripe reconciliation spreadsheet template</Link> or see what a{" "}
+          <Link href="/stripe-payout-reconciliation-report">payout reconciliation report</Link> should contain before
+          the next close.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

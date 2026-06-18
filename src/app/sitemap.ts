@@ -22,5 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    {
+      url: "https://payout-ledger-seven.vercel.app/stripe-payout-reconciliation-report",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    },
   ];
 }
