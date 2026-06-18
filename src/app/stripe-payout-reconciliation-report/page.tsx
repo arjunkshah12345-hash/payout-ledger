@@ -144,7 +144,9 @@ export default function StripePayoutReconciliationReportPage() {
         <h2>Spreadsheet report vs. Payout Ledger</h2>
         <p>
           Teams usually compare this against a <Link href="/stripe-reconciliation-template">spreadsheet template</Link>{" "}
-          or a more general <Link href="/stripe-payout-reconciliation">payout reconciliation workflow</Link>.
+          or a more general <Link href="/stripe-payout-reconciliation">payout reconciliation workflow</Link>. If the
+          accounting tie-out breaks downstream, review the{" "}
+          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

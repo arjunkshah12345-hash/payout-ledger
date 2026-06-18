@@ -158,7 +158,8 @@ export default function StripePayoutReconciliationPage() {
           the next close. If the accounting tie-out breaks downstream, review the{" "}
           <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link>, the{" "}
           <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>, or the{" "}
-          <Link href="/freshbooks-stripe-payout-reconciliation">FreshBooks workflow</Link>.
+          <Link href="/freshbooks-stripe-payout-reconciliation">FreshBooks workflow</Link>, or the{" "}
+          <Link href="/wave-stripe-payout-reconciliation">Wave workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">
