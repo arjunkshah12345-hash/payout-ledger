@@ -156,8 +156,9 @@ export default function StripePayoutReconciliationPage() {
           <Link href="/stripe-reconciliation-template">Stripe reconciliation spreadsheet template</Link> or see what a{" "}
           <Link href="/stripe-payout-reconciliation-report">payout reconciliation report</Link> should contain before
           the next close. If the accounting tie-out breaks downstream, review the{" "}
-          <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link> or the{" "}
-          <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>.
+          <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link>, the{" "}
+          <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>, or the{" "}
+          <Link href="/freshbooks-stripe-payout-reconciliation">FreshBooks workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

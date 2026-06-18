@@ -117,6 +117,9 @@ export default function StripeReconciliationTemplatePage() {
           <Link className="seo-secondary" href="/quickbooks-online-stripe-payout-reconciliation">
             See the QuickBooks Online workflow
           </Link>
+          <Link className="seo-secondary" href="/freshbooks-stripe-payout-reconciliation">
+            See the FreshBooks workflow
+          </Link>
         </div>
         <ul className="seo-points">
           <li>Built for small SaaS finance operators working from Stripe exports.</li>
