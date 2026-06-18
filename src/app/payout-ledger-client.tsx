@@ -177,6 +177,10 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
         </div>
 
         <p className="intro-copy">Drop in a Stripe balance or payout export. Payout Ledger separates gross volume, fees, refunds, and exceptions in seconds.</p>
+        <div className="guide-banner">
+          <span>Researching the workflow first?</span>
+          <a href="/stripe-payout-reconciliation">Read the Stripe payout reconciliation guide</a>
+        </div>
 
         <div className="tool-grid">
           <section className="upload-panel">

@@ -1,0 +1,20 @@
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-06-18T00:00:00.000Z");
+
+  return [
+    {
+      url: "https://payout-ledger-seven.vercel.app/",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: "https://payout-ledger-seven.vercel.app/stripe-payout-reconciliation",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
+}

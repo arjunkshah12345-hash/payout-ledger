@@ -20,6 +20,9 @@ a { color:inherit; text-decoration:none; }
 .intro .eyebrow { grid-column:1/-1; margin:0 0 -24px; color:var(--green); font-size:12px; font-weight:700; text-transform:uppercase; }
 .intro h1 { margin:0; max-width:760px; font-size:clamp(42px,6vw,76px); line-height:.98; font-weight:650; }
 .intro-copy { margin:-8px 0 44px; color:var(--muted); font-size:17px; line-height:1.6; max-width:520px; }
+.guide-banner { margin:-16px 0 36px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:16px; border:1px solid var(--line); background:#fff; }
+.guide-banner span { color:var(--muted); font-size:14px; }
+.guide-banner a { font-weight:700; }
 .offer-card { padding:24px; display:grid; gap:18px; border:1px solid var(--line); background:#fff; }
 .offer-header { display:grid; gap:8px; }
 .offer-header h2 { display:flex; align-items:flex-end; gap:6px; font-size:48px; }
@@ -54,4 +57,28 @@ h2 { margin:0; font-size:22px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th,td { padding:14px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
 th { color:var(--muted); font-size:11px; text-transform:uppercase; }
-@media (max-width:760px) { .workspace{padding-top:44px}.intro{grid-template-columns:1fr;gap:20px}.intro .eyebrow{margin:0}.intro h1{font-size:42px}.intro-copy{margin:0 0 28px}.offer-header h2{font-size:40px}.tool-grid{grid-template-columns:1fr}.upload-panel{border-right:0;border-bottom:1px solid var(--line)}.metrics{grid-template-columns:1fr}.topbar{padding:0 20px}.status{font-size:0}.status i{width:9px;height:9px} }
+.seo-shell { min-height:100vh; background:var(--paper); }
+.seo-hero,.seo-section,.seo-cta,.seo-grid { width:min(1080px,calc(100% - 40px)); margin:0 auto; }
+.seo-hero { padding:72px 0 40px; display:grid; gap:22px; }
+.seo-kicker { margin:0; color:var(--green); font-size:12px; font-weight:700; text-transform:uppercase; }
+.seo-hero h1,.seo-section h2,.seo-cta h2 { margin:0; max-width:900px; font-size:clamp(38px,5vw,64px); line-height:1; }
+.seo-lead,.seo-card p,.faq-item p,.seo-cta p { margin:0; max-width:760px; color:var(--muted); font-size:18px; line-height:1.7; }
+.seo-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.seo-primary { min-width:260px; }
+.seo-secondary { padding:15px 18px; border:1px solid var(--ink); background:#fff; font-weight:700; }
+.seo-points { margin:0; padding-left:18px; display:grid; gap:8px; }
+.seo-grid { padding:12px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.seo-card,.seo-section,.seo-cta { border:1px solid var(--line); background:#fff; }
+.seo-card { padding:28px; display:grid; gap:14px; }
+.seo-card h2 { font-size:30px; line-height:1.1; }
+.seo-card ul,.seo-steps,.faq-list { margin:0; padding-left:18px; display:grid; gap:10px; }
+.seo-section { margin-top:24px; padding:32px; display:grid; gap:18px; }
+.seo-steps { padding-left:22px; }
+.seo-table { width:100%; border-collapse:collapse; }
+.seo-table-wrap { overflow:auto; }
+.faq-list { padding-left:0; }
+.faq-item { padding-top:18px; border-top:1px solid var(--line); }
+.faq-item:first-child { padding-top:0; border-top:0; }
+.faq-item h3 { margin:0 0 8px; font-size:20px; }
+.seo-cta { margin-top:24px; margin-bottom:56px; padding:32px; display:grid; gap:18px; }
+@media (max-width:760px) { .workspace{padding-top:44px}.intro{grid-template-columns:1fr;gap:20px}.intro .eyebrow{margin:0}.intro h1{font-size:42px}.intro-copy{margin:0 0 20px}.guide-banner{margin:0 0 28px;align-items:flex-start;flex-direction:column}.offer-header h2{font-size:40px}.tool-grid{grid-template-columns:1fr}.upload-panel{border-right:0;border-bottom:1px solid var(--line)}.metrics{grid-template-columns:1fr}.topbar{padding:0 20px}.status{font-size:0}.status i{width:9px;height:9px}.seo-hero{padding-top:44px}.seo-grid{grid-template-columns:1fr}.seo-section,.seo-cta,.seo-card{padding:24px}.seo-hero h1,.seo-section h2,.seo-cta h2{font-size:36px}.seo-lead,.seo-card p,.faq-item p,.seo-cta p{font-size:16px}.seo-actions{align-items:stretch}.seo-primary,.seo-secondary{width:100%} }

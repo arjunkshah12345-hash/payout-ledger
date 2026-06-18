@@ -14,8 +14,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://payout-ledger-seven.vercel.app"),
   title: "Payout Ledger | Stripe reconciliation without spreadsheets",
   description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Payout Ledger | Stripe reconciliation without spreadsheets",
+    description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
+    url: "https://payout-ledger-seven.vercel.app/",
+    siteName: "Payout Ledger",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Payout Ledger | Stripe reconciliation without spreadsheets",
+    description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
+  },
 };
 
 export default function RootLayout({
