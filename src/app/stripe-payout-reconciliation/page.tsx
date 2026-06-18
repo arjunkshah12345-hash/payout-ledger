@@ -155,8 +155,9 @@ export default function StripePayoutReconciliationPage() {
           If you are still deciding whether to keep the workbook, compare this workflow against a{" "}
           <Link href="/stripe-reconciliation-template">Stripe reconciliation spreadsheet template</Link> or see what a{" "}
           <Link href="/stripe-payout-reconciliation-report">payout reconciliation report</Link> should contain before
-          the next close. If QuickBooks is where the tie-out breaks, review the{" "}
-          <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link>.
+          the next close. If the accounting tie-out breaks downstream, review the{" "}
+          <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link> or the{" "}
+          <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>.
         </p>
         <div className="seo-table-wrap">
           <table className="seo-table">

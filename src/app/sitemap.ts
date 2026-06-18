@@ -34,5 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.76,
     },
+    {
+      url: "https://payout-ledger-seven.vercel.app/xero-stripe-payout-reconciliation",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.76,
+    },
   ];
 }
