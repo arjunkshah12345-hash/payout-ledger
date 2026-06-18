@@ -28,5 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.75,
     },
+    {
+      url: "https://payout-ledger-seven.vercel.app/quickbooks-online-stripe-payout-reconciliation",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.76,
+    },
   ];
 }

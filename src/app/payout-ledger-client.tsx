@@ -183,6 +183,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
             <a href="/stripe-payout-reconciliation">Read the payout reconciliation guide</a>
             <a href="/stripe-reconciliation-template">Compare against a spreadsheet template</a>
             <a href="/stripe-payout-reconciliation-report">See the close report buyers expect</a>
+            <a href="/quickbooks-online-stripe-payout-reconciliation">Fix the QuickBooks Online tie-out</a>
           </div>
         </div>
 
