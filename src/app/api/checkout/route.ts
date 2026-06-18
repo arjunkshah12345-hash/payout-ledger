@@ -23,6 +23,9 @@ export async function POST(request: NextRequest) {
       cancel_url: `${baseUrl}/?billing=cancel`,
       allow_promotion_codes: true,
       billing_address_collection: "auto",
+      branding_settings: {
+        display_name: "Payout Ledger",
+      },
       subscription_data: { metadata: { product: "payout-ledger" } },
     });
 
