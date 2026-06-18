@@ -1,56 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-
-type StripeCheckoutSession = {
-  url?: string;
-  error?: {
-    message?: string;
-  };
-};
+import { getStripe } from "@/lib/stripe";
 
 function getBaseUrl(request: NextRequest) {
   const forwardedHost = request.headers.get("x-forwarded-host");
   const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
-  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  if (configuredUrl) return configuredUrl;
-  if (forwardedHost) return `${forwardedProto}://${forwardedHost}`;
-  return new URL(request.url).origin;
+  return process.env.NEXT_PUBLIC_APP_URL?.trim() ||
+    (forwardedHost ? `${forwardedProto}://${forwardedHost}` : new URL(request.url).origin);
 }
 
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest) {
   const baseUrl = getBaseUrl(request);
-  const checkoutUnavailableUrl = new URL("/?billing=setup", baseUrl);
-  const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
   const stripePriceId = process.env.STRIPE_PRICE_ID;
-
-  if (!stripeSecretKey || !stripePriceId) {
-    return NextResponse.redirect(checkoutUnavailableUrl, 307);
+  if (!stripePriceId || !process.env.STRIPE_SECRET_KEY) {
+    return NextResponse.redirect(new URL("/?billing=setup", baseUrl), 303);
   }
 
-  const form = new URLSearchParams({
-    mode: "subscription",
-    success_url: `${baseUrl}/?billing=success`,
-    cancel_url: `${baseUrl}/?billing=cancel`,
-    allow_promotion_codes: "true",
-    billing_address_collection: "auto",
-    "line_items[0][price]": stripePriceId,
-    "line_items[0][quantity]": "1",
-  });
+  try {
+    const session = await getStripe().checkout.sessions.create({
+      mode: "subscription",
+      line_items: [{ price: stripePriceId, quantity: 1 }],
+      success_url: `${baseUrl}/api/checkout/confirm?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseUrl}/?billing=cancel`,
+      allow_promotion_codes: true,
+      billing_address_collection: "auto",
+      subscription_data: { metadata: { product: "payout-ledger" } },
+    });
 
-  const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${stripeSecretKey}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: form.toString(),
-    cache: "no-store",
-  });
-
-  const payload = (await response.json()) as StripeCheckoutSession;
-  if (!response.ok || !payload.url) {
-    console.error("Stripe checkout session failed", payload.error?.message ?? payload);
-    return NextResponse.redirect(new URL("/?billing=error", baseUrl), 307);
+    return NextResponse.redirect(session.url!, 303);
+  } catch (error) {
+    console.error("Stripe checkout session failed", error instanceof Error ? error.message : "unknown error");
+    return NextResponse.redirect(new URL("/?billing=error", baseUrl), 303);
   }
-
-  return NextResponse.redirect(payload.url, 303);
 }
