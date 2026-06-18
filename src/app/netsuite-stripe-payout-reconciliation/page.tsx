@@ -149,6 +149,7 @@ export default function NetSuiteStripePayoutReconciliationPage() {
         <h2>NetSuite spreadsheet cleanup vs. Payout Ledger</h2>
         <p>
           If you are still deciding whether to keep the manual process, compare this workflow against a{" "}
+          <Link href="/stripe-connector-for-netsuite-alternative">Stripe connector alternative</Link>, a{" "}
           <Link href="/stripe-reconciliation-template">spreadsheet template</Link>, a{" "}
           <Link href="/stripe-payout-reconciliation-report">manual close report</Link>, or the{" "}
           <Link href="/sage-intacct-stripe-payout-reconciliation">Sage Intacct version of the same problem</Link>.
