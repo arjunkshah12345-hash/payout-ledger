@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildFaqSchema, buildMetadata, safeJsonLd } from "@/lib/seo";
 
 const faqs = [
   {
@@ -19,40 +19,26 @@ const faqs = [
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const pageSchemas = [
+  buildFaqSchema(faqs),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Stripe payout reconciliation", path: "/stripe-payout-reconciliation" },
+  ]),
+];
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Stripe payout reconciliation guide for small SaaS finance teams",
   description:
     "Learn the Stripe payout reconciliation workflow, common exceptions, and a faster alternative to maintaining another close spreadsheet.",
-  alternates: {
-    canonical: "/stripe-payout-reconciliation",
-  },
-  openGraph: {
-    title: "Stripe payout reconciliation guide for small SaaS finance teams",
-    description:
-      "Learn the Stripe payout reconciliation workflow, common exceptions, and a faster alternative to maintaining another close spreadsheet.",
-    url: "https://payout-ledger-seven.vercel.app/stripe-payout-reconciliation",
-    type: "article",
-  },
-  twitter: {
-    card: "summary",
-    title: "Stripe payout reconciliation guide for small SaaS finance teams",
-    description:
-      "Learn the Stripe payout reconciliation workflow, common exceptions, and a faster alternative to maintaining another close spreadsheet.",
-  },
-};
+  path: "/stripe-payout-reconciliation",
+  keywords: [
+    "stripe payout reconciliation",
+    "stripe payout reconciliation guide",
+    "stripe close checklist",
+    "stripe reconciliation workflow",
+  ],
+});
 
 const manualSteps = [
   "Export Stripe balance history or payout transactions for the close period.",
@@ -74,7 +60,7 @@ export default function StripePayoutReconciliationPage() {
     <main className="seo-shell">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(pageSchemas) }}
       />
 
       <header className="topbar">
@@ -156,6 +142,7 @@ export default function StripePayoutReconciliationPage() {
           <Link href="/stripe-reconciliation-template">Stripe reconciliation spreadsheet template</Link> or see what a{" "}
           <Link href="/stripe-payout-reconciliation-report">payout reconciliation report</Link> should contain before
           the next close. If the accounting tie-out breaks downstream, review the{" "}
+          <Link href="/stripe-payout-reconciliation-software">software buyers compare</Link>, the{" "}
           <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online workflow</Link>, the{" "}
           <Link href="/xero-stripe-payout-reconciliation">Xero workflow</Link>, or the{" "}
           <Link href="/freshbooks-stripe-payout-reconciliation">FreshBooks workflow</Link>, or the{" "}

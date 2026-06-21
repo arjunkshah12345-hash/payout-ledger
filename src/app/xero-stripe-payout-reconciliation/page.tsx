@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildFaqSchema, buildMetadata, safeJsonLd } from "@/lib/seo";
 
 const faqs = [
   {
@@ -19,40 +19,26 @@ const faqs = [
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const pageSchemas = [
+  buildFaqSchema(faqs),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Xero Stripe payout reconciliation", path: "/xero-stripe-payout-reconciliation" },
+  ]),
+];
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Xero Stripe payout reconciliation for small SaaS finance teams",
   description:
     "Fix Xero Stripe payout reconciliation by separating gross sales, fees, refunds, and payout exceptions before the month-end close turns into spreadsheet cleanup.",
-  alternates: {
-    canonical: "/xero-stripe-payout-reconciliation",
-  },
-  openGraph: {
-    title: "Xero Stripe payout reconciliation for small SaaS finance teams",
-    description:
-      "Fix Xero Stripe payout reconciliation by separating gross sales, fees, refunds, and payout exceptions before the month-end close turns into spreadsheet cleanup.",
-    url: "https://payout-ledger-seven.vercel.app/xero-stripe-payout-reconciliation",
-    type: "article",
-  },
-  twitter: {
-    card: "summary",
-    title: "Xero Stripe payout reconciliation for small SaaS finance teams",
-    description:
-      "Fix Xero Stripe payout reconciliation by separating gross sales, fees, refunds, and payout exceptions before the month-end close turns into spreadsheet cleanup.",
-  },
-};
+  path: "/xero-stripe-payout-reconciliation",
+  keywords: [
+    "xero stripe payout reconciliation",
+    "xero stripe reconciliation",
+    "stripe xero payout matching",
+    "xero stripe close workflow",
+  ],
+});
 
 const xeroSteps = [
   "Export the Stripe payout or balance transaction data for the close period.",
@@ -81,7 +67,7 @@ export default function XeroStripePayoutReconciliationPage() {
     <main className="seo-shell">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(pageSchemas) }}
       />
 
       <header className="topbar">
@@ -151,6 +137,7 @@ export default function XeroStripePayoutReconciliationPage() {
           If you are still deciding whether to keep the manual process, compare this workflow against a{" "}
           <Link href="/stripe-reconciliation-template">spreadsheet template</Link>, a{" "}
           <Link href="/stripe-payout-reconciliation-report">manual close report</Link>, or the{" "}
+          <Link href="/stripe-payout-reconciliation-software">software category buyers compare</Link>, or the{" "}
           <Link href="/quickbooks-online-stripe-payout-reconciliation">QuickBooks Online version of the same problem</Link>.
         </p>
         <div className="seo-table-wrap">

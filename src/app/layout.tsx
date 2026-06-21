@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,23 +15,50 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://payout-ledger-seven.vercel.app"),
-  title: "Payout Ledger | Stripe reconciliation without spreadsheets",
-  description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Stripe payout reconciliation software for small SaaS teams",
+    template: `%s | ${siteName}`,
+  },
+  description:
+    "Payout Ledger helps small SaaS finance teams reconcile Stripe payouts, fees, refunds, and exceptions without rebuilding another close spreadsheet.",
+  applicationName: siteName,
+  category: "Accounting software",
+  keywords: [
+    "stripe payout reconciliation",
+    "stripe reconciliation software",
+    "stripe payout reconciliation software",
+    "xero stripe reconciliation",
+    "quickbooks stripe reconciliation",
+    "netsuite stripe reconciliation",
+  ],
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Payout Ledger | Stripe reconciliation without spreadsheets",
-    description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
-    url: "https://payout-ledger-seven.vercel.app/",
-    siteName: "Payout Ledger",
+    title: "Stripe payout reconciliation software for small SaaS teams",
+    description:
+      "Reconcile Stripe payouts, fees, refunds, and exceptions before month-end close turns into spreadsheet cleanup.",
+    url: siteUrl,
+    siteName,
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Payout Ledger | Stripe reconciliation without spreadsheets",
-    description: "Turn Stripe payout exports into a clean reconciliation ledger in seconds.",
+    title: "Stripe payout reconciliation software for small SaaS teams",
+    description:
+      "Reconcile Stripe payouts, fees, refunds, and exceptions before month-end close turns into spreadsheet cleanup.",
   },
 };
 

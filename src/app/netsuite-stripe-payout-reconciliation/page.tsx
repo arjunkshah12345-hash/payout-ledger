@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildFaqSchema, buildMetadata, safeJsonLd } from "@/lib/seo";
 
 const faqs = [
   {
@@ -19,40 +19,26 @@ const faqs = [
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const pageSchemas = [
+  buildFaqSchema(faqs),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "NetSuite Stripe payout reconciliation", path: "/netsuite-stripe-payout-reconciliation" },
+  ]),
+];
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "NetSuite Stripe payout reconciliation for SaaS finance teams",
   description:
     "Fix NetSuite Stripe payout reconciliation by separating gross sales, fees, refunds, disputes, and payout exceptions before the close becomes a manual cleanup loop.",
-  alternates: {
-    canonical: "/netsuite-stripe-payout-reconciliation",
-  },
-  openGraph: {
-    title: "NetSuite Stripe payout reconciliation for SaaS finance teams",
-    description:
-      "Fix NetSuite Stripe payout reconciliation by separating gross sales, fees, refunds, disputes, and payout exceptions before the close becomes a manual cleanup loop.",
-    url: "https://payout-ledger-seven.vercel.app/netsuite-stripe-payout-reconciliation",
-    type: "article",
-  },
-  twitter: {
-    card: "summary",
-    title: "NetSuite Stripe payout reconciliation for SaaS finance teams",
-    description:
-      "Fix NetSuite Stripe payout reconciliation by separating gross sales, fees, refunds, disputes, and payout exceptions before the close becomes a manual cleanup loop.",
-  },
-};
+  path: "/netsuite-stripe-payout-reconciliation",
+  keywords: [
+    "netsuite stripe payout reconciliation",
+    "netsuite stripe reconciliation",
+    "stripe netsuite close workflow",
+    "stripe payout netsuite accounting",
+  ],
+});
 
 const reconciliationSteps = [
   "Export the Stripe payout or balance transaction data for the close period.",
@@ -81,7 +67,7 @@ export default function NetSuiteStripePayoutReconciliationPage() {
     <main className="seo-shell">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(pageSchemas) }}
       />
 
       <header className="topbar">
@@ -150,6 +136,7 @@ export default function NetSuiteStripePayoutReconciliationPage() {
         <p>
           If you are still deciding whether to keep the manual process, compare this workflow against a{" "}
           <Link href="/stripe-connector-for-netsuite-alternative">Stripe connector alternative</Link>, a{" "}
+          <Link href="/stripe-payout-reconciliation-software">software category comparison</Link>, a{" "}
           <Link href="/stripe-reconciliation-template">spreadsheet template</Link>, a{" "}
           <Link href="/stripe-payout-reconciliation-report">manual close report</Link>, or the{" "}
           <Link href="/sage-intacct-stripe-payout-reconciliation">Sage Intacct version of the same problem</Link>.

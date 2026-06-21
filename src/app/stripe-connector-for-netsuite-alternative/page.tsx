@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildFaqSchema, buildMetadata, safeJsonLd } from "@/lib/seo";
 
 const faqs = [
   {
@@ -19,40 +19,26 @@ const faqs = [
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const pageSchemas = [
+  buildFaqSchema(faqs),
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Stripe Connector for NetSuite alternative", path: "/stripe-connector-for-netsuite-alternative" },
+  ]),
+];
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Stripe Connector for NetSuite alternative for small SaaS teams",
   description:
     "Compare Stripe's NetSuite connector against a lighter Stripe payout reconciliation workflow for small SaaS finance teams that need a clean close before a full integration project.",
-  alternates: {
-    canonical: "/stripe-connector-for-netsuite-alternative",
-  },
-  openGraph: {
-    title: "Stripe Connector for NetSuite alternative for small SaaS teams",
-    description:
-      "Compare Stripe's NetSuite connector against a lighter Stripe payout reconciliation workflow for small SaaS finance teams that need a clean close before a full integration project.",
-    url: "https://payout-ledger-seven.vercel.app/stripe-connector-for-netsuite-alternative",
-    type: "article",
-  },
-  twitter: {
-    card: "summary",
-    title: "Stripe Connector for NetSuite alternative for small SaaS teams",
-    description:
-      "Compare Stripe's NetSuite connector against a lighter Stripe payout reconciliation workflow for small SaaS finance teams that need a clean close before a full integration project.",
-  },
-};
+  path: "/stripe-connector-for-netsuite-alternative",
+  keywords: [
+    "stripe connector for netsuite alternative",
+    "netsuite stripe connector alternative",
+    "stripe netsuite alternative",
+    "netsuite payout reconciliation software",
+  ],
+});
 
 const comparisonRows = [
   [
@@ -100,9 +86,7 @@ export default function StripeConnectorForNetSuiteAlternativePage() {
     <main className="seo-shell">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(pageSchemas) }}
       />
 
       <header className="topbar">
@@ -175,6 +159,7 @@ export default function StripeConnectorForNetSuiteAlternativePage() {
         <p>
           Teams usually compare this against the broader{" "}
           <Link href="/netsuite-stripe-payout-reconciliation">NetSuite payout reconciliation workflow</Link>, a{" "}
+          <Link href="/stripe-payout-reconciliation-software">software category comparison</Link>, a{" "}
           <Link href="/stripe-reconciliation-template">spreadsheet template</Link>, or the{" "}
           <Link href="/stripe-payout-reconciliation-report">manual close report</Link>.
         </p>

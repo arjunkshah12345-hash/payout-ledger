@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-06-18T17:08:00.000Z");
+  const lastModified = new Date("2026-06-21T17:10:00.000Z");
 
   return [
     {
@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: "https://payout-ledger-seven.vercel.app/stripe-payout-reconciliation-software",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.82,
     },
     {
       url: "https://payout-ledger-seven.vercel.app/stripe-reconciliation-template",

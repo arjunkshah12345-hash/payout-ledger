@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Row = Record<string, string>;
 type BillingState = "cancel" | "error" | "expired" | "setup" | "success";
@@ -91,6 +91,7 @@ function numberValue(value: string) {
 
 export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [isEntitled, setIsEntitled] = useState(hasAccess);
   const [rows, setRows] = useState<Row[]>([]);
   const [fileName, setFileName] = useState("");
   const [isSample, setIsSample] = useState(false);
@@ -101,6 +102,27 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
   });
 
   const billingMessage = billingState ? BILLING_MESSAGES[billingState] : null;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function hydrateEntitlement() {
+      try {
+        const response = await fetch("/api/entitlement", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = (await response.json()) as { hasAccess?: boolean };
+        if (!cancelled) setIsEntitled(Boolean(data.hasAccess));
+      } catch {
+        // Leave the initial state in place when the entitlement check fails.
+      }
+    }
+
+    void hydrateEntitlement();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const report = useMemo(() => {
     const normalized = rows.map((row) => {
@@ -156,7 +178,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
     <main>
       <header className="topbar">
         <div className="brand"><span>PL</span> Payout Ledger</div>
-        <div className="status"><i /> {hasAccess ? "Paid access active" : "Local processing"}</div>
+        <div className="status"><i /> {isEntitled ? "Paid access active" : "Local processing"}</div>
       </header>
 
       <section className="workspace">
@@ -181,7 +203,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
               <li>Surface missing references and payout exceptions before month-end close.</li>
               <li>Keep checkout in Stripe and cancel anytime.</li>
             </ul>
-            {hasAccess ? (
+            {isEntitled ? (
               <a className="primary cta-link" href="/api/portal">Manage subscription</a>
             ) : (
               <div className="offer-actions">
@@ -199,6 +221,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
           <span>Researching the workflow first?</span>
           <div className="guide-links">
             <a href="/stripe-payout-reconciliation">Read the payout reconciliation guide</a>
+            <a href="/stripe-payout-reconciliation-software">Compare software options</a>
             <a href="/stripe-reconciliation-template">Compare against a spreadsheet template</a>
             <a href="/stripe-payout-reconciliation-report">See the close report buyers expect</a>
             <a href="/stripe-connector-for-netsuite-alternative">Compare against Stripe&apos;s NetSuite connector</a>
@@ -220,7 +243,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
               <p>{isSample ? "Previewing the built-in example. Subscribe to run the same workflow on your own Stripe export." : "Your file stays in this browser. Nothing is uploaded or stored."}</p>
             </div>
             <input ref={inputRef} type="file" accept=".csv,text/csv" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
-            {hasAccess ? (
+            {isEntitled ? (
               <button className="primary" onClick={() => inputRef.current?.click()}>Select CSV</button>
             ) : (
               <div className="panel-actions">
@@ -262,7 +285,7 @@ export default function PayoutLedgerClient({ hasAccess }: { hasAccess: boolean }
               {report.review.slice(0, 50).map((item, index) => <tr key={index}><td>{item.type}</td><td>{money(item.amount, item.currency)}</td><td>{money(item.fee, item.currency)}</td><td>{money(item.net, item.currency)}</td><td><span className="flag">Missing reference</span></td></tr>)}
             </tbody></table></div>
           )}
-          {isSample && !hasAccess && (
+          {isSample && !isEntitled && (
             <div className="sample-cta">
               <div>
                 <strong>Use your own Stripe export next.</strong>
